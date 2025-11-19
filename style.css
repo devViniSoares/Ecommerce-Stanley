@@ -1,0 +1,215 @@
+/* --- GERAL E FONTES --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap');
+
+:root {
+  /* Paleta Feminina e Elegante (Rosa Antigo Suave) */
+  --bs-primary: #D9A9B4; /* Este é o nosso rosa */
+  --bs-primary-rgb: 217, 169, 180;
+  --bs-primary-darker: #D19CA9; /* Tom mais escuro para hover */
+  --text-on-primary: #523A40; /* Texto escuro para legibilidade */
+  
+  --bs-success: #198754;
+  --bs-danger: #dc3545;
+
+  /* Links continuam neutros (preto) para manter o visual limpo */
+  --bs-link-color: #333;
+  --bs-link-hover-color: #000;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #ffffff; /* Fundo branco puro */
+  font-family: 'Inter', sans-serif; /* Fonte limpa para textos */
+  font-weight: 300;
+  color: #333;
+}
+
+/* Links (sem azul) */
+a {
+  color: var(--bs-link-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--bs-link-hover-color);
+  text-decoration: underline;
+}
+
+/* Brilho de foco (outline) suave */
+.form-control:focus, .btn:focus {
+  box-shadow: 0 0 0 0.25rem rgba(217, 169, 180, 0.2); /* Sombra de foco rosa suave */
+  border-color: var(--bs-primary);
+}
+
+/* Rodapé */
+footer {
+  margin-top: auto;
+}
+
+/* --- TIPOGRAFIA ELEGANTE --- */
+h1, h2, h3, h4, h5, h6, .fw-bold, .navbar-brand {
+  font-family: 'Lora', serif; /* Fonte serifada para elegância */
+  font-weight: 600 !important;
+}
+
+/* --- BOTÕES E LINKS --- */
+.btn {
+  border-radius: 8px; /* Cantos levemente arredondados */
+  font-weight: 600;
+  padding: 0.6rem 1.3rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0, 0.03);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0, 0.07);
+}
+
+/* Botão Primário (Rosa) */
+.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: var(--text-on-primary); /* Texto escuro no botão rosa */
+}
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary.active {
+  background-color: var(--bs-primary-darker);
+  border-color: var(--bs-primary-darker);
+  color: var(--text-on-primary);
+}
+.btn-check:checked+.btn-primary, .btn-check:active+.btn-primary {
+  background-color: var(--bs-primary-darker);
+  border-color: var(--bs-primary-darker);
+  color: var(--text-on-primary);
+}
+
+/* Botão Outline (Rosa) */
+.btn-outline-primary {
+  border-color: var(--bs-primary);
+  color: var(--bs-primary);
+}
+.btn-outline-primary:hover {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: var(--text-on-primary);
+}
+
+/* Força qualquer texto 'text-primary' a ser rosa */
+.text-primary {
+  color: var(--bs-primary) !important; 
+}
+
+/* Badge do carrinho (vermelho para alerta) */
+.cart-badge {
+  background-color: var(--bs-danger) !important;
+}
+
+/* --- CARDS (Produtos e Categorias) --- */
+.product-card, .category-card {
+  border-radius: 12px;
+  border: 1px solid #eee; /* Borda sutil */
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); /* Sombra muito mais suave */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.product-card:hover, .category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.product-card .card-img-top {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 1.5rem;
+  background-color: #fcfcfc;
+}
+
+.category-card img {
+  transition: transform 0.3s ease;
+}
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+/* --- PÁGINAS (Sidebar, Carrinho, Login) --- */
+.sidebar-filter, .cart-summary, .login-form-container, .details-container {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+}
+
+.cart-table img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  background-color: #fcfcfc;
+  border-radius: 8px;
+}
+
+/* Abas de Login/Registro */
+.nav-tabs .nav-link {
+  color: #6c757d;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+.nav-tabs .nav-link.active {
+  color: var(--bs-primary); /* Aba ativa fica rosa */
+}
+
+/* --- PÁGINA DE DETALHES --- */
+.details-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background-color: #fcfcfc;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid #eee;
+}
+
+/* --- Cabeçalho e Rodapé --- */
+.navbar {
+  background-color: #fff !important; /* Navbar branca (mantém a limpeza) */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+}
+.navbar-brand,
+.navbar .nav-link {
+  color: #333 !important; /* Texto escuro na navbar */
+  font-weight: 400;
+}
+.navbar .nav-link.active {
+  font-weight: 600;
+}
+.navbar-brand {
+  font-size: 1.5rem;
+}
+.navbar .dropdown-menu {
+  background-color: #fff;
+  border-color: #eee;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.navbar .dropdown-item {
+  color: #333 !important;
+}
+
+/* Banner de Bem-vindo (Tom de rosa bem claro, quase branco) */
+header.bg-primary {
+  background-color: #FDF6F7 !important; 
+  color: #333 !important;
+}
+header.bg-light {
+  background-color: #f9f9f9 !important;
+}
+
+footer.bg-dark {
+  background-color: #222 !important; /* Rodapé preto (mantém a elegância) */
+}
